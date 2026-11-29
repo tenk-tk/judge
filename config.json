@@ -165,6 +165,20 @@
       "deadline": "2026-11-25T23:59:00+09:00",
       "viewsFrom": "data_live_WXvYgr8Gl8k.json",
       "note": "まさかのホラー全振り編集である\n今回だけは冒頭わちゃわちゃさせるの我慢して興味付けを上部タイトルとBGMだけに留めました\n\nそのかわり、うんと怖い編集にして動画自体の質を上げようとホラー演出いっぱい詰め込みました\n\nホコリっぽいノイズ入れたり、音量を一瞬上げたり、黒いモヤと掠れた映像で怖さ倍増にしたり、徐々にBGMの音量上げていったり\n\nあとは最低限テンポは意識したかったので字幕の表示タイミングやねこさんの喋り出すタイミングはしっかり調整かけてます\n\n伸びるかどうかは正直不安だったけど、ねこさんのチャンネルの片隅にこの動画がある限り異彩を放ち続ける作品になるなと思い将来性も込めて世に放ちました\n\nホラーに全振りというのもやってて超楽しかったし、これで伸びるなら新しい可能性も見えるなと作ってるときはワクワクでしたね"
+    },
+    {
+      "videoId": "nqiNhGxDps4",
+      "videoTitle": "【切り抜き】結婚相手に求める唯一 #新人vtuber  #vtuber #shorts",
+      "channel": {
+        "name": "十三影メイ",
+        "url": "https://www.youtube.com/@tomikage_mei"
+      },
+      "subs": 1960,
+      "target": 5880,
+      "start": "2026-11-29T00:00:00+09:00",
+      "deadline": "2026-12-02T23:59:00+09:00",
+      "viewsFrom": "data_live_nqiNhGxDps4.json",
+      "note": ""
     }
   ],
   "milestones": [
@@ -319,6 +333,11 @@
         "src": "bgv/k4RdpqtDtxU.mp4",
         "by": "かいねこ",
         "always": true
+      },
+      {
+        "src": "bgv/nqiNhGxDps4.mp4",
+        "by": "十三影メイ",
+        "pool": true
       },
       {
         "src": "bgv/t5dXQbimHRU.mp4",
