@@ -1305,7 +1305,7 @@ function tickAll() {
   cfg.campaigns.forEach(c => {
     const ms = new Date(c.deadline) - Date.now(), b = c.el.querySelector('.cd b');
     if (ms <= 0 && c.sample) { b.textContent = '集計終了（見本）'; return; }   // 見本は締め切り後も並べておく（読み直さない）
-    if (ms <= 0) { b.textContent = '集計終了'; if (!tickAll.reloading) { tickAll.reloading = true; setTimeout(() => location.reload(), 3000); } return; }   // 開いたまま締め切りを迎えたら読み直して並びから外す
+    if (ms <= 0) { b.textContent = '集計終了'; if (!tickAll.reloading && !document.getElementById('ed')) { tickAll.reloading = true; setTimeout(() => location.reload(), 3000); } return; }   // 開いたまま締め切りを迎えたら読み直して並びから外す。編集モードでは読み直さない（12-20 書いていた文が消えた）
     const s = Math.floor(ms / 1000), d = Math.floor(s / 86400);
     b.textContent = (d ? d + '日 ' : '') + [s % 86400 / 3600, s % 3600 / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
   });
