@@ -221,6 +221,48 @@
       "deadline": "2026-12-23T23:59:00+09:00",
       "viewsFrom": "../data_live_-dITXWijAVI.json",
       "note": ""
+    },
+    {
+      "videoId": "M1jMfjE24ms",
+      "videoTitle": "【お化け屋敷】私だけ…？ #shorts【かいねこ/新人VTuber】",
+      "channel": {
+        "name": "かいねこ",
+        "url": "https://www.youtube.com/@kai-neko-for"
+      },
+      "subs": 813,
+      "target": 2439,
+      "start": "2026-12-27T00:00:00+09:00",
+      "deadline": "2026-12-30T23:59:00+09:00",
+      "viewsFrom": "../data_live_M1jMfjE24ms.json",
+      "note": ""
+    },
+    {
+      "videoId": "KZUi7VEuOsg",
+      "videoTitle": "【ホラゲー】怖すぎて主人公と全く同じリアクションした【ハイシン -Haishin-】",
+      "channel": {
+        "name": "モかです",
+        "url": "https://www.youtube.com/@モか-r6f"
+      },
+      "subs": 37,
+      "target": 111,
+      "start": "2026-12-27T00:00:00+09:00",
+      "deadline": "2026-12-30T23:59:00+09:00",
+      "viewsFrom": "../data_live_KZUi7VEuOsg.json",
+      "note": ""
+    },
+    {
+      "videoId": "KVCbVunJwjc",
+      "videoTitle": "【PUBGモバイル】薬飲みながら39.4度の高熱でも銃を構える男",
+      "channel": {
+        "name": "ES_Emp",
+        "url": "https://www.youtube.com/@ES_Emp"
+      },
+      "subs": 3370,
+      "target": 10110,
+      "start": "2026-12-27T00:00:00+09:00",
+      "deadline": "2026-12-30T23:59:00+09:00",
+      "viewsFrom": "../data_live_KVCbVunJwjc.json",
+      "note": ""
     }
   ],
   "milestones": [
@@ -354,6 +396,21 @@
       {
         "src": "../bgv/JiB9gocK4Tc.mp4",
         "by": "茉莉花",
+        "pool": true
+      },
+      {
+        "src": "../bgv/KVCbVunJwjc.mp4",
+        "by": "ES_Emp",
+        "pool": true
+      },
+      {
+        "src": "../bgv/KZUi7VEuOsg.mp4",
+        "by": "モかです",
+        "pool": true
+      },
+      {
+        "src": "../bgv/M1jMfjE24ms.mp4",
+        "by": "かいねこ",
         "pool": true
       },
       {
