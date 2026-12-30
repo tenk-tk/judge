@@ -1034,7 +1034,8 @@ function card(c, idx) {
   sn.className = 'sl'; const sm = document.createElement('span'); sm.className = 'sm'; sm.textContent = 'チャンネル登録';   // スマホだけ短く（11-24 佐藤さん「それでいいよ」）
   sub.replaceChildren(sn, sm);
   // 制作のこだわり（フリー記入欄・11-07。config の campaigns[].note があれば動画の下に出す）
-  if (typeof c.note === 'string') {   // 集計中で空のこだわりは普通のページで「記入中」と出す（11-22 佐藤さん「こだわりの部分は記入中と表示するようにしておいて」。11-09 の「枠を出さない」を替えた）
+  if (typeof c.note === 'string' && document.getElementById('ed')) {   // 12-30 佐藤さん「自分がこだわり書いてるやつ廃止したい」→ 公開ページでは出さない（編集モードだけ）。
+    // 編集モードの経緯: 集計中で空のこだわりは普通のページで「記入中」と出す（11-22 佐藤さん「こだわりの部分は記入中と表示するようにしておいて」。11-09 の「枠を出さない」を替えた）
     const nb = document.createElement('div'); nb.className = 'cnote';
     const ph = document.getElementById('ed') ? 'ここに制作時のこだわりを書きます' : '記入中';
     nb.innerHTML = `<div class="cn-title">この切り抜きを伸ばすために意識したこと</div><div class="cn-text" data-ph="${ph}"></div>`;
@@ -1042,7 +1043,7 @@ function card(c, idx) {
     sub.after(nb);
   }
   // この切り抜きのこだわり（11-05 テストページ。config の campaigns[].kodawari があれば出す）
-  if (c.kodawari && c.kodawari.length) {
+  if (c.kodawari && c.kodawari.length && document.getElementById('ed')) {
     const kd = document.createElement('div'); kd.className = 'kodawari';
     kd.innerHTML = `<div class="kd-title">${c.kodawari.length > 1 ? 'この切り抜きのこだわり' : 'この切り抜きで一番こだわった所'}</div>`;
     const kan = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -1448,7 +1449,8 @@ function setupTabs() {
   // 締め切りを過ぎて並びから外れた企画のこだわりも、kodaExtra に無ければ一覧の先頭へ足す（11-12 佐藤さん「こだわりも2個抜けてるよ？6個書いてるはず」）
   const kodaHas = new Set((cfg.kodaExtra || []).map(x => x.videoId));
   const kodaEnded = (cfg.ended || []).filter(c => !kodaHas.has(c.videoId) && ((c.note || '').trim() || (document.getElementById('ed') && typeof c.note === 'string'))).reverse();   // 編集モードでは、こだわりのキーがある終わった企画を空でも出す（12-20 佐藤さん「記入できる状態にするだけでいいんだって」）
-  const kodaExtra = [...kodaEnded, ...(cfg.kodaExtra || [])].filter(x => (x.note || '').trim() || document.getElementById('ed')).map(x => {   // 空のこだわりは普通のページでは出さない（11-09）
+  const kodaExtra = [...kodaEnded, ...(cfg.kodaExtra || [])].filter(() => document.getElementById('ed')).map(x => {   // 12-30 廃止：公開ページでは出さない
+    // 前の決まり: 空のこだわりは普通のページでは出さない（11-09）
     const el = document.createElement('div');
     const nb = document.createElement('div'); nb.className = 'cnote';
     nb.innerHTML = '<div class="cn-title">この切り抜きを伸ばすために意識したこと</div><div class="cn-text" data-ph="ここに制作時のこだわりを書きます"></div>';
@@ -1539,6 +1541,7 @@ function setupTabs() {
     ['punish', '罰ゲームの様子', ['#punishBox']],   // 11-09 佐藤さん「罰げーむのタブを罰ゲームの様子 にして」
     ['records', '戦績', ['#recordBox']],
   ].filter(([k, , sels]) => sels.some(s => { const e = document.querySelector(s); return e && !e.hidden && (k !== 'koda' || e.querySelector('.ktab-item')); }));
+  if (!tabs.some(t => t[0] === 'koda')) kt.remove();   // 12-30 廃止：タブが無い時は見出しと一覧の枠も出さない
   kodaShow(null);
   const nav = document.createElement('nav'); nav.id = 'tabs';
   // 11-09 佐藤さん「トップっていうタブがいらなくて。一旦タップ（タブ）はページの一番上に持っていって。その後どうするか決める」「三箇条の下はメーターと動画だったでしょう」
@@ -1569,7 +1572,7 @@ function setupTabs() {
   }
   const want = (location.hash.match(/^#tab-(\w+)/) || [])[1];
   go(tabs.some(t => t[0] === want) ? want : 'top');
-  if (want === 'koda') setTimeout(() => go('koda', true));   // #tab-koda で開いた時も作品一覧の1段目から（12-20。kodaShow は後で作られるので一拍おく）
+  if (want === 'koda' && tabs.some(t => t[0] === 'koda')) setTimeout(() => go('koda', true));   // #tab-koda で開いた時も作品一覧の1段目から（12-20。kodaShow は後で作られるので一拍おく）
 }
 
 // 企画の動画を輪のように並べる（11-07 佐藤さん「複数出す前提で、プレイヤー選択画面みたいに時計回りに動画が並ぶように」「真ん中に表示中の動画があって、その左右に別の動画が半透明で出る」「クリックしたらそれが正面に回転して出てくる」）
