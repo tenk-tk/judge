@@ -263,6 +263,20 @@
       "deadline": "2026-12-30T23:59:00+09:00",
       "viewsFrom": "data_live_KVCbVunJwjc.json",
       "note": ""
+    },
+    {
+      "videoId": "EW1HeUp-5u0",
+      "videoTitle": "コインロッカーに閉じ込められた我が子を一心不乱に救う父親【龍が如く7/完全初見】【かいねこ】",
+      "channel": {
+        "name": "かいねこ",
+        "url": "https://www.youtube.com/@kai-neko-for"
+      },
+      "subs": 818,
+      "target": 2454,
+      "start": "2026-12-30T00:00:00+09:00",
+      "deadline": "2027-01-02T23:59:00+09:00",
+      "viewsFrom": "data_live_EW1HeUp-5u0.json",
+      "note": ""
     }
   ],
   "milestones": [
