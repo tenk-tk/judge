@@ -1539,7 +1539,7 @@ function setupTabs() {
     [...cfg.campaigns, ...(cfg.ended || []).slice().reverse(), ...(cfg.kodaExtra || [])].forEach(c => {
       if (!c.videoId || c.sample || seen.has(c.videoId)) return;
       seen.add(c.videoId);
-      const a = document.createElement('a'); a.className = 'kcard'; a.rel = 'noopener'; a.style.textDecoration = 'none';
+      const a = document.createElement('a'); a.className = 'kcard'; a.rel = 'noopener'; a.style.textDecoration = 'none'; a.style.minWidth = '0'; a.style.overflowWrap = 'anywhere';
       const im = document.createElement('img'); im.alt = ''; setThumb(a, im, c.videoId);
       const t = document.createElement('span'); t.className = 'kcard-t'; t.textContent = c.videoTitle || '';
       a.append(im, t); a.addEventListener('click', () => { try { gtag('event', 'jd_yt_list_' + c.videoId, { transport_type: 'beacon' }); } catch (_) {} });
