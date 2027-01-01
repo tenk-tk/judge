@@ -277,6 +277,20 @@
       "deadline": "2027-01-02T23:59:00+09:00",
       "viewsFrom": "data_live_EW1HeUp-5u0.json",
       "note": ""
+    },
+    {
+      "videoId": "HwBoHXIE8IQ",
+      "videoTitle": "偽諭吉に群がる強欲なホームレス達【龍が如く7/完全初見】【かいねこ】",
+      "channel": {
+        "name": "かいねこ",
+        "url": "https://www.youtube.com/@kai-neko-for"
+      },
+      "subs": 822,
+      "target": 2466,
+      "start": "2026-12-31T00:00:00+09:00",
+      "deadline": "2027-01-03T23:59:00+09:00",
+      "viewsFrom": "data_live_HwBoHXIE8IQ.json",
+      "note": ""
     }
   ],
   "milestones": [
